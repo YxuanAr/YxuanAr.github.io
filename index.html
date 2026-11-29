@@ -1,331 +1,227 @@
-<!DOCTYPE HTML>
-<html lang="en">
-  <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-
-    <title>Yixuan Yang</title>
-
-    <meta name="author" content="YxuanAr">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="shortcut icon" href="images/favicon/favicon.ico" type="image/x-icon">
-    <link rel="stylesheet" type="text/css" href="stylesheet.css">
-    
-  </head>
-
-  <body>
-    <button id="toggle-theme" style="position:fixed;top:20px;right:20px;z-index:9999;padding:8px;border-radius:50%;border:none;background:transparent;color:inherit;cursor:pointer;font-size:20px;width:40px;height:40px;display:flex;align-items:center;justify-content:center;transition:all 0.3s ease;">🌙</button>
-    <script>
-      function setTheme(dark) {
-        if(dark) {
-          document.body.style.background = '#000';
-          document.body.style.color = '#fff';
-          document.getElementById('toggle-theme').innerHTML = '☀️';
-        } else {
-          document.body.style.background = '#fff';
-          document.body.style.color = '#000';
-          document.getElementById('toggle-theme').innerHTML = '🌙';
-        }
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yixuan Yang — MLLM, 3D Generation &amp; Photography</title>
+  <meta name="description" content="Yixuan Yang (杨翊玄) — MLLM researcher focusing on LLM-driven and code-based 3D generation, and photography.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("yy-theme-v2");
+        document.documentElement.setAttribute("data-theme", t === "light" ? "light" : "dark");
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "dark");
       }
-      // 读取本地存储
-      let dark = localStorage.getItem('theme_dark') === 'true';
-      setTheme(dark);
-      document.getElementById('toggle-theme').onclick = function() {
-        dark = !dark;
-        setTheme(dark);
-        localStorage.setItem('theme_dark', dark);
-      };
-    </script>
-    <table style="width:100%;max-width:1000px;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-      <tr style="padding:0px">
-        <td style="padding:0px">
-          <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-            <tr style="padding:0px">
-              <td style="padding:2.5%;width:63%;vertical-align:middle">
-                <p class="name" style="text-align: center;">
-                  Yixuan Yang
-                </p>
-                <p>
-                Hi there! My name is Yixuan Yang (杨翊玄, pronounced 'Yee-shwen Yang'). I am currently a Ph.D. candidate at <a href="https://warwick.ac.uk/fac/sci/dcs/">DCS, University of Warwick, UK</a>, supervised by <a href="https://www.dcs.warwick.ac.uk/~vsanchez/Victor_Sanchez/Victor_Sanchez.html">Prof. Victor Sanchez</a> and <a href="https://www.sustech.edu.cn/en/faculties/zhengfeng.html">Prof. Feng Zheng</a> (SUSTech, China). I received my Master degree at <a href="https://www.cse.cuhk.edu.hk/">CSE, The Chinese University of Hong Kong (CUHK)</a> in 2020. Previously, I obtained my Bachelor's degree in the School of Computer Science in 2019 at Northwest University, China. Now, I am an intern at <a href="https://www.shlab.org.cn/">Shanghai AI lab</a>, working on 3D scene generation and 3D reconstruction.
-                </p>
-                <p>
-                  Besides, I am also a photography enthusiast, I share some of my photography works in this <a href="photography.html">page</a>.
-                </p>
-                <p style="text-align:center">
-                  <a href="mailto:arnoldyang97@gmail.com">Email</a> &nbsp;/&nbsp;
-                  <a href="https://github.com/YxuanAr">Github</a> &nbsp;/&nbsp;
-                  <a href="photography.html">Photo Gallery</a>
-                </p>
-              </td>
-              <td style="padding:2.5%;width:37%;max-width:37%">
-                <img style="width:100%;max-width:300px;object-fit: cover; border-radius: 4px;" alt="profile photo" src="images/test2.jpg" class="hoverZoomLink">
-              </td>
-            </tr>
-          </tbody></table>
-          <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-            <tr>
-              <td style="padding:16px;width:100%;vertical-align:middle">
-                <h2>News</h2>
-                <p>
-                  <b>2026.5</b>: One paper about simulation-ready tabletop layout generation is accepted by <b>ICML 2026</b>!
-                </p>
-                <p>
-                  <b>2025.9</b>: One paper about 3D scene generation with Multi-stage DPO is accepted by <b>NeurIPS 2025</b>!
-                </p>
-                <p>
-                  <b>2025.6</b>: One paper about 3D scene generation with LLMs is accepted by <b>IROS 2025</b>!
-                </p>
-                <p>
-                  <b>2025.3</b>: One paper about unpaired point cloud completion is accepted by <b>IEEE TMM</b>!
-                </p>
-                <p>
-                  <b>2024.11</b>: One paper about video anomaly detection is accepted by <b>IEEE TIP</b>!
-                </p>
-                <p>
-                  <b>2024.11</b>: I'm excited to join Shanghai AI Lab as a research intern, focusing on 3D scene generation and reconstruction!
-                </p>
-              </td>
-            </tr>
-          </tbody></table>
-          <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-              <tr>
-              <td style="padding:16px;width:100%;vertical-align:middle">
-                <h2>Research</h2>
-                <p>
-                  My research interests include 3D computer vision, 3D generation and 3D perception. And now I am working on 3D scene generation with LLMs and 3D reconstruction for the transparent and reflective objects. 
-                </p>
-              </td>
-            </tr>
-          </tbody></table>
-          <table style="width:100%;border:0px;border-spacing:0px 10px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="assets/photos-data.js" defer></script>
+  <script src="assets/data.js" defer></script>
+  <script src="assets/app.js" defer></script>
+</head>
+<body data-page="home">
+  <a class="skip-link" href="#main">Skip to content</a>
 
-    <tr>
-      <td style="padding:16px;width:20%;vertical-align:middle">
-          <img src="images/code_as_room_title.gif" alt="code-as-room" width="200" height="113">
-      </td>
-      <td style="padding:8px;width:80%;vertical-align:middle">
-        <a href="https://code-as-room.github.io/">
-          <span class="papertitle">Code-as-Room: Generating 3D Rooms from Top-Down View Images via Agentic Code Synthesis</span>
+  <header class="site-header">
+    <div class="container header-inner">
+      <nav class="site-nav" aria-label="Primary">
+        <a class="nav-link" href="#about" aria-current="page">About</a>
+        <a class="nav-link" href="research.html">Research</a>
+        <a class="nav-link" href="photography.html">Photography</a>
+      </nav>
+      <button type="button" class="theme-switch" data-theme-toggle aria-label="Toggle dark and light theme" title="Toggle theme (d)">
+        <span class="ts-dark">Dark</span>
+        <span class="ts-slash" aria-hidden="true">/</span>
+        <span class="ts-light">Light</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Asymmetrical Editorial Split Hero + Random Photo Roll -->
+    <section class="chapter hero-chapter" aria-label="Introduction and featured photography">
+      <div class="container split-hero">
+        <div class="split-hero-left">
+          <div class="hero-identity">
+            <div class="portrait-frame">
+              <img src="assets/photos/portrait.webp" alt="Yixuan Yang outdoors with a camera">
+            </div>
+            <div class="hero-name-block">
+              <div>
+                <h1 class="split-name">Yixuan Yang</h1>
+                <div class="split-zh" lang="zh-Hans">
+                  <span class="zh-chars">杨翊玄</span>
+                  <span class="zh-sep">·</span>
+                  <span class="zh-pron">“Yee-shwen Yang”</span>
+                </div>
+              </div>
+              <p class="hero-subrole">Ph.D. in Computer Science · University of Warwick</p>
+            </div>
+          </div>
+
+          <p class="split-lead">
+            MLLM researcher working on <em>LLM-driven and code-based 3D generation</em>. Away from work, I enjoy <em>photography</em> and capturing moments along my travels.
+          </p>
+
+          <div class="colophon-list">
+            <div class="colophon-row">
+              <span class="colophon-val">Ph.D., University of Warwick (May 2026)</span>
+            </div>
+            <div class="colophon-row">
+              <span class="colophon-val">MLLMs · LLM-driven &amp; Code-based 3D Generation</span>
+            </div>
+            <div class="colophon-row">
+              <button type="button" class="email-copy-trigger" data-copy-email title="Click to copy email">
+                <span>arnoldyang97@gmail.com</span>
+                <span class="copy-tag">copy</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="editorial-links">
+            <a class="ed-link" href="https://scholar.google.com/citations?user=PSq6nxcAAAAJ" target="_blank" rel="noopener">
+              <span>Google Scholar</span><span class="arr" aria-hidden="true">↗</span>
+            </a>
+            <a class="ed-link" href="https://github.com/YxuanAr" target="_blank" rel="noopener">
+              <span>GitHub</span><span class="arr" aria-hidden="true">↗</span>
+            </a>
+            <a class="ed-link is-internal" href="research.html">
+              <span>Publications</span><span class="arr" aria-hidden="true">→</span>
+            </a>
+            <a class="ed-link is-internal" href="photography.html">
+              <span>Photography</span><span class="arr" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-gallery-col">
+          <div class="hero-plate" id="hero-plate" role="button" tabindex="0" aria-label="Open current photograph in fullscreen lightbox">
+            <span class="hero-plate-hint">Inspect ↗</span>
+          </div>
+
+          <div class="hero-plate-bar">
+            <div class="plate-left">
+              <div class="plate-slots" id="hero-plate-slots" role="tablist" aria-label="Rolled photographs"></div>
+              <div class="plate-caption">
+                <span class="plate-title" id="hero-plate-title"></span>
+                <span class="plate-date" id="hero-plate-date"></span>
+              </div>
+            </div>
+            <div class="plate-right">
+              <button type="button" class="roll-btn" id="hero-roll-btn" title="Roll 5 new random photographs (r)">
+                <span class="roll-glyph" aria-hidden="true">↻</span>
+                <span>Roll</span>
+              </button>
+              <a class="section-link" href="photography.html">All <span data-photo-total>49</span> →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Balanced About (with Education Ledger) | News -->
+    <section class="chapter" id="about" aria-label="Biography and recent news">
+      <div class="container split-grid">
+        <div class="split-col">
+          <div class="chapter-head">
+            <h2 class="section-title" id="heading-about">About</h2>
+            <span class="section-note">MLLM &amp; 3D</span>
+          </div>
+          <div class="prose">
+            <p>
+              I received my Ph.D. in Computer Science from the <a href="https://warwick.ac.uk/fac/sci/dcs/" target="_blank" rel="noopener">University of Warwick</a> in May 2026, supervised by <a href="https://www.dcs.warwick.ac.uk/~vsanchez/Victor_Sanchez/Victor_Sanchez.html" target="_blank" rel="noopener">Prof. Victor Sanchez</a> and <a href="https://www.sustech.edu.cn/en/faculties/zhengfeng.html" target="_blank" rel="noopener">Prof. Feng Zheng</a> (SUSTech). Previously, I was a research intern at <a href="https://www.shlab.org.cn/" target="_blank" rel="noopener">Shanghai AI Laboratory</a> (Nov 2024 – Jun 2026).
+            </p>
+            <p>
+              My research centers on <strong>multimodal large language models (MLLMs)</strong>, <strong>LLM-driven and code-based 3D generation</strong>, and <strong>3D perception &amp; reconstruction</strong>. Outside of work, I enjoy photography and share scenes from my travels in my <a href="photography.html">photo gallery</a>.
+            </p>
+          </div>
+          <ul class="edu-ledger" aria-label="Academic background">
+            <li class="edu-row"><span class="edu-year">2026</span><span class="edu-detail"><strong>Ph.D. in Computer Science</strong> · University of Warwick</span></li>
+            <li class="edu-row"><span class="edu-year">2020</span><span class="edu-detail"><strong>M.Sc.</strong> · The Chinese University of Hong Kong (CUHK)</span></li>
+            <li class="edu-row"><span class="edu-year">2019</span><span class="edu-detail"><strong>B.Eng.</strong> · Northwest University</span></li>
+          </ul>
+        </div>
+
+        <div class="split-col" id="news">
+          <div class="chapter-head">
+            <h2 class="section-title" id="heading-news">News</h2>
+            <a class="section-link" href="https://scholar.google.com/citations?user=PSq6nxcAAAAJ" target="_blank" rel="noopener">Google Scholar ↗</a>
+          </div>
+          <ul class="news-list" id="home-news-list"></ul>
+          <button type="button" class="text-toggle-btn" id="news-toggle-btn">Show earlier ↓</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Selected Research (3-Column Borderless Catalog Grid) -->
+    <section class="chapter" id="selected-research" aria-labelledby="heading-research">
+      <div class="container">
+        <div class="chapter-head">
+          <h2 class="section-title" id="heading-research">Selected Research</h2>
+          <a class="section-link" href="research.html">All 15 publications →</a>
+        </div>
+        <div class="cards-grid-3" id="home-research-grid"></div>
+
+        <a class="thesis-card" href="https://wrap.warwick.ac.uk/id/eprint/202527/" target="_blank" rel="noopener">
+          <div>
+            <p class="thesis-kicker">Doctoral Thesis · University of Warwick · 2025</p>
+            <h3 class="thesis-title">A completion-centric perspective on indoor 3D tasks</h3>
+            <p class="thesis-sub">From object-level observations to scene-level semantics.</p>
+          </div>
+          <span class="ed-link" style="flex-shrink:0;">
+            <span>Warwick Archive</span><span class="arr" aria-hidden="true">↗</span>
+          </span>
         </a>
-        <br>
-        <strong>Yixuan Yang<sup>*</sup></strong>, Zhen Luo<sup>*</sup>, Wanshui Gan<sup>*</sup>, Jinkun Hao, <a href="https://lujunru.github.io/pdf/En_resume.pdf">Junru Lu</a>, Jinghao Yan, Zhaoyang Lyu, Xudong Xu
-        <br>
-        <span style="font-size:small;">* Equal contribution</span>
-        <br>
-        <br>
-        <a href="https://arxiv.org/abs/2605.18451">paper</a>
-        /
-        <a href="https://code-as-room.github.io/">project page</a>
-        /
-        <a href="https://github.com/YxuanAr/Code-as-Room">code</a>
-        <p>We generate 3D rooms from top-down view images via agentic code synthesis with LLM agents.</p>
-      </td>
-    </tr>
+      </div>
+    </section>
 
-    <tr>
-      <td style="padding:16px;width:20%;vertical-align:middle">
-          <img src="images/stable_title.gif" alt="stable" width="200" height="113">
-      </td>
-      <td style="padding:8px;width:80%;vertical-align:middle">
-        <a href="https://lan555.github.io/stable/">
-          <span class="papertitle">STABLE: Simulation-Ready Tabletop Layout Generation via a Semantics-Physics Dual System</span>
-        </a>
-        <br>
-        Zhen Luo<sup>*</sup>, <strong>Yixuan Yang<sup>*</sup></strong>, Xudong Xu, Jinkun Hao, Zhaoyang Lyu, <a href="https://www.sustech.edu.cn/en/faculties/zhengfeng.html">Feng Zheng</a>, Jiangmiao Pang, Yanwei Fu
-        <br>
-        <span style="font-size:small;">* Equal contribution</span>
-        <br>
-        <em>International Conference on Machine Learning <b>(ICML 2026)</b></em>
-        <br>
-        <br>
-        <a href="https://arxiv.org/abs/2605.16137">paper</a>
-        /
-        <a href="https://lan555.github.io/stable/">project page</a>
-        <p>A semantics-physics dual system for generating simulation-ready tabletop object layouts.</p>
-      </td>
-    </tr>
+    <!-- Panoramic Feature Entry to Full Photography Gallery -->
+    <section class="chapter" id="photography-preview" aria-labelledby="heading-photography">
+      <div class="container">
+        <div class="chapter-head">
+          <h2 class="section-title" id="heading-photography">Photography</h2>
+          <a class="section-link" href="photography.html">Explore all <span data-photo-total>49</span> photographs →</a>
+        </div>
+        <button type="button" class="pano-feature" id="home-pano-btn" aria-label="View panorama in fullscreen">
+          <img src="assets/photos/new-18-3200.webp" alt="Dolomites, Italy (Jul 2026)" decoding="async">
+          <span class="pano-feature-cap">
+            <span class="pano-feature-title">Dolomites, Italy</span>
+            <span class="pano-feature-meta">Panorama · Jul 2026 · Click to inspect</span>
+          </span>
+        </button>
+      </div>
+    </section>
 
-    <tr>
-      <td style="padding:16px;width:20%;vertical-align:middle">
-        <img src="images/optiscene_title.jpg" alt="clean-usnob" width="160" height="160">
-      </td>
-      <td style="padding:8px;width:80%;vertical-align:middle">
-        <a href="https://arxiv.org/abs/2506.07570">
-          <span class="papertitle">OptiScene: LLM-driven Indoor Scene Layout Generation via Scaled Human-aligned Data Synthesis and Multi-Stage Preference Optimization</span>
-        </a>
-        <br>
-        <strong>Yixuan Yang<sup>*</sup></strong>, Zhen Luo<sup>*</sup>, Tongsheng Ding<sup>*</sup>, <a href="https://lujunru.github.io/pdf/En_resume.pdf">Junru Lu</a>, <a href="https://scholar.google.com/citations?user=iq5N7JgAAAAJ&hl=en">Jinyu Yang</a>, <a href="https://mingqigao.com">Mingqi Gao</a> <a href="https://www.dcs.warwick.ac.uk/~vsanchez/Victor_Sanchez/Victor_Sanchez.html">Victor Sanchez</a>, <a href="https://www.sustech.edu.cn/en/faculties/zhengfeng.html">Feng Zheng</a>
-        <br>
-        <span style="font-size:small;">* Equal contribution</span>
-        <br>
-        <br>        <!-- <em>2025 IEEE International Conference on Intelligent Robots and Systems <b>(IROS 2025)</b></em> -->
-        <a href="https://arxiv.org/abs/2506.07570">arxiv</a>
-        /
-        <a href="https://polysummit.github.io/optiscene.github.io/">project page</a>
-        <p>We introduce a new large 3D synthetic indoor layout dataset 3D-SynthPlace and introduce LLM-based Optiscene with two-stage DPO to generate new 3D layout scene.</p>
-      </td>
-    </tr>
+    <!-- Say Hi -->
+    <section class="chapter" id="contact" aria-labelledby="heading-contact">
+      <div class="container">
+        <div class="chapter-head">
+          <h2 class="section-title" id="heading-contact">Say Hi</h2>
+        </div>
+        <p style="margin:0;color:var(--fg-secondary);font-size:15px;">
+          Open to research discussions, collaborations on MLLMs, 3D generation &amp; embodied AI, or talking photography.
+        </p>
+        <div class="say-hi-row">
+          <a class="big-email" href="mailto:arnoldyang97@gmail.com">arnoldyang97@gmail.com</a>
+          <button type="button" class="copy-inline-btn" data-copy-email>Copy email</button>
+        </div>
+      </div>
+    </section>
+  </main>
 
-    <tr>
-      <td style="padding:16px;width:20%;vertical-align:middle">
-        <img src="images/llplace_title.png" alt="clean-usnob" width="160" height="160">
-      </td>
-      <td style="padding:8px;width:80%;vertical-align:middle">
-        <a href="https://arxiv.org/abs/2406.03866">
-          <span class="papertitle">LLplace: The 3D Indoor Scene Layout Generation and Editing via Large Language Model</span>
-        </a>
-        <br>
-        <strong>Yixuan Yang</strong>, <a href="https://lujunru.github.io/pdf/En_resume.pdf">Junru Lu</a>, <a href="https://zhaozixiang1228.github.io/">Zixiang Zhao</a>, Zhen Luo, Wanxi Dong, <a href="https://www.dcs.warwick.ac.uk/~vsanchez/Victor_Sanchez/Victor_Sanchez.html">Victor Sanchez</a>, <a href="https://www.sustech.edu.cn/en/faculties/zhengfeng.html">Feng Zheng</a>
-        <br>
-        <em>2025 IEEE International Conference on Intelligent Robots and Systems <b>(IROS 2025)</b></em>
-        <br>
-        <br>
-        <a href="https://arxiv.org/abs/2406.03866">paper</a>
-        <p>We use LLMs to generate and edit the 3D indoor scene layout.</p>
-      </td>
-    </tr>
-    
-    <tr>
-      <td style="padding:16px;width:20%;vertical-align:middle">
-        <img src="images/refcomp_title.png" alt="clean-usnob" width="160" height="160">
-      </td>
-      <td style="padding:8px;width:80%;vertical-align:middle">
-        <a href="https://arxiv.org/pdf/2504.13788">
-          <span class="papertitle">RefComp: A Reference-guided Unified Framework for Unpaired Point Cloud Completion</span>
-        </a>
-        <br>
-        <strong>Yixuan Yang</strong>, <a href="https://scholar.google.com/citations?user=iq5N7JgAAAAJ&hl=en">Jinyu Yang</a>, <a href="https://zhaozixiang1228.github.io/">Zixiang Zhao</a>, <a href="https://www.dcs.warwick.ac.uk/~vsanchez/Victor_Sanchez/Victor_Sanchez.html">Victor Sanchez</a>, <a href="https://www.sustech.edu.cn/en/faculties/zhengfeng.html">Feng Zheng</a>
-        <br>
-        <em>IEEE Transactions on Multimedia <b>(TMM)</b></em>
-        <br>
-        <br>
-        <a href="https://arxiv.org/pdf/2504.13788">paper</a>
-        <p>We apply the reference-guided generation to guide the unpaired point cloud completion.</p>
-      </td>
-    </tr>
-  
-    <tr>
-      <td style="padding:16px;width:20%;vertical-align:middle">
-        <img src="images/video_title.jpg" alt="clean-usnob" width="160" height="160">
-      </td>
-      <td style="padding:8px;width:80%;vertical-align:middle">
-        <a href="https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=10794594">
-          <span class="papertitle">Advancing Video Anomaly Detection:
-            A Bi-Directional Hybrid Framework for Enhanced Single- and Multi-Task Approaches</span>
-        </a>
-        <br>
-        <a href="https://scholar.google.com/citations?user=B-BdidkAAAAJ&hl=en">Guodong Shen</a>, <a href="https://scholar.google.com/citations?user=B-BdidkAAAAJ&hl=en">Yuqi Ouyang</a>, <a href="https://lujunru.github.io/pdf/En_resume.pdf">Junru Lu</a>, <strong>Yixuan Yang</strong>, <a href="https://www.dcs.warwick.ac.uk/~vsanchez/Victor_Sanchez/Victor_Sanchez.html">Victor Sanchez</a>
-        <br>
-        <em>IEEE Transactions on Image Processing <b>(TIP)</b></em>
-        <br>
-        <br>
-        <a href="https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=10794594">paper</a>
-        <p>We introduce a bi-directional hybrid framework to detect anomaly frames of the video.</p>
-      </td>
-    </tr>
-
-          </tbody></table>
-
-          
-					<!-- <table style="width:100%; margin:0 auto; border:0; border-spacing:0; padding:16px;"><tbody>
-            <tr>
-              <td>
-                <h2>Miscellanea</h2>
-              </td>
-            </tr>
-          </tbody></table>
-          <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody> -->
-            
-           
-            <!-- <tr>
-              <td align="center" style="padding:16px;width:20%;vertical-align:middle">
-						     <div class="colored-box" style="background-color: #fcb97d;">
-								 <h2>Micropapers</h2>
-								 </div>
-              </td>
-              <td style="padding:8px;width:80%;vertical-align:middle">
-                <a href="https://arxiv.org/abs/2112.11687">Squareplus: A Softplus-Like Algebraic Rectifier</a>
-                <br>
-                <a href="https://arxiv.org/abs/2010.09714">A Convenient Generalization of Schlick's Bias and Gain Functions</a>
-                <br>
-                <a href="https://arxiv.org/abs/1704.07483">Continuously Differentiable Exponential Linear Units</a>
-                <br>
-                <a href="https://jonbarron.info/data/cvpr2023_llm_workshop_annotated.pdf">Scholars & Big Models: How Can Academics Adapt?</a>
-              </td>
-            </tr>
-
-
-            <tr>
-              <td align="center" style="padding:16px;width:20%;vertical-align:middle">
-						     <div class="colored-box" style="background-color: #aaba9e;">
-								 <h2>Recorded Talks</h2>
-								 </div>
-              </td>
-              <td style="padding:8px;width:80%;vertical-align:center">
-                <a href="https://www.youtube.com/watch?v=hFlF33JZbA0">Radiance Fields and the Future of Generative Media, 2025</a><br>				  
-                <a href="https://www.youtube.com/watch?v=h9vq_65eDas">View Dependent Podcast, 2024</a><br>
-                <a href="https://www.youtube.com/watch?v=4tDhYsFuEqo">Bay Area Robotics Symposium, 2023
-</a><br>
-                <a href="https://youtu.be/TvWkwDYtBP4?t=7604">EGSR Keynote, 2021</a><br>
-				<a href="https://www.youtube.com/watch?v=nRyOzHpcr4Q">TUM AI Lecture Series, 2020</a><br>
-				<a href="https://www.youtube.com/watch?v=HfJpQCBTqZs">Vision & Graphics Seminar at MIT, 2020</a>
-              </td>
-            </tr>
-
-            <tr>
-              <td align="center" style="padding:16px;width:20%;vertical-align:middle">
-						     <div class="colored-box" style="background-color: #c6b89e;">
-								 <h2>Academic Service</h2>
-								 </div>
-              </td>
-              <td style="padding:8px;width:80%;vertical-align:center">
-                <a href="https://iccv.thecvf.com/">Lead Area Chair, ICCV 2025</a>
-                <br>
-                <a href="https://cvpr.thecvf.com/Conferences/2025/Organizers">Lead Area Chair, CVPR 2025</a>
-                <br>
-                <a href="https://cvpr.thecvf.com/Conferences/2024/Organizers">Area Chair, CVPR 2024</a>
-                <br>
-                <a href="https://cvpr2023.thecvf.com/Conferences/2023/Organizers">Demo Chair, CVPR 2023</a>
-                <br>
-                <a href="https://cvpr2022.thecvf.com/area-chairs">Area Chair, CVPR 2022</a>
-                <br>
-                <a href="http://cvpr2021.thecvf.com/area-chairs">Area Chair & Award Committee Member, CVPR 2021</a>
-                <br>
-                <a href="http://cvpr2019.thecvf.com/area_chairs">Area Chair, CVPR 2019</a>
-                <br>
-                <a href="http://cvpr2018.thecvf.com/organizers/area_chairs">Area Chair, CVPR 2018</a>
-              </td>
-            </tr>
-						
-						
-           
-            <tr>
-              <td align="center" style="padding:16px;width:20%;vertical-align:middle">
-						     <div class="colored-box" style="background-color: #edd892;">
-								 <h2>Teaching</h2>
-								 </div>
-              </td>
-              <td style="padding:8px;width:80%;vertical-align:center">
-                <a href="http://inst.eecs.berkeley.edu/~cs188/sp11/announcements.html">Graduate Student Instructor, CS188 Spring 2011</a>
-                <br>
-                <a href="http://inst.eecs.berkeley.edu/~cs188/fa10/announcements.html">Graduate Student Instructor, CS188 Fall 2010</a>
-                <br>
-                <a href="http://aima.cs.berkeley.edu/">Figures, "Artificial Intelligence: A Modern Approach", 3rd Edition</a>
-              </td>
-            </tr> -->
-            
-          </tbody></table>
-          <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-            <tr>
-              <td style="padding:0px">
-                <br>
-                <p style="text-align:center;font-size:small;">
-                  This page source code is from <a href="https://github.com/jonbarron/jonbarron_website">jonbarron</a>.
-                </p>
-              </td>
-            </tr>
-          </tbody></table>
-        </td>
-      </tr>
-    </table>
-  </body>
+  <footer class="site-footer">
+    <div class="container">
+      <span>© 2026 Yixuan Yang · <span id="footer-clock"></span></span>
+      <div class="footer-links">
+        <a href="research.html">Research</a>
+        <a href="photography.html">Photography</a>
+        <a href="https://github.com/YxuanAr" target="_blank" rel="noopener">GitHub</a>
+        <span style="opacity:.55;" title="Keyboard shortcuts">r to roll · d for theme</span>
+      </div>
+    </div>
+  </footer>
+</body>
 </html>

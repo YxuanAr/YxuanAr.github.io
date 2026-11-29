@@ -1,301 +1,94 @@
-<!DOCTYPE HTML>
-<html lang="en">
-  <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    <title>Photography - Yixuan Yang</title>
-    <meta name="author" content="YxuanAr">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="shortcut icon" href="images/favicon/favicon.ico" type="image/x-icon">
-    <link rel="stylesheet" type="text/css" href="stylesheet.css">
-    <style>
-      body {
-        background: #000;
-        color: #fff;
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Photography — Yixuan Yang</title>
+  <meta name="description" content="Photographs by Yixuan Yang (2022–2026): landscapes, streets, and quiet light.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("yy-theme-v2");
+        document.documentElement.setAttribute("data-theme", t === "light" ? "light" : "dark");
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "dark");
       }
-      .photo-gallery {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 20px;
-        padding: 20px;
-        max-width: 1600px;
-        margin: 0 auto;
-        justify-content: center;
-      }
-      
-      .photo-item {
-        position: relative;
-        overflow: hidden;
-        border-radius: 8px;
-        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-        transition: transform 0.3s ease, box-shadow 0.3s ease;
-        background: #fff;
-      }
-      
-      .photo-item:hover {
-        transform: scale(1.03);
-        box-shadow: 0 8px 25px rgba(0,0,0,0.25);
-      }
-      
-      .photo-item img {
-        display: block;
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-      }
-      
-      .photo-caption {
-        position: absolute;
-        bottom: 0;
-        left: 0;
-        right: 0;
-        background: rgba(0,0,0,0.8);
-        color: white;
-        padding: 12px;
-        font-size: 14px;
-        opacity: 0;
-        transition: opacity 0.3s ease;
-      }
-      
-      .photo-item:hover .photo-caption {
-        opacity: 1;
-      }
-      
-      /* 根据照片宽高比动态调整相框 */
-      /* 横版照片 (宽高比 > 1.3) */
-      .photo-landscape {
-        width: 500px;
-        height: 375px;
-      }
-      
-      /* 标准照片 (宽高比 0.8-1.3) */
-      .photo-standard {
-        width: 450px;
-        height: 450px;
-      }
-      
-      /* 竖版照片 (宽高比 < 0.8) */
-      .photo-portrait {
-        width: 375px;
-        height: 500px;
-      }
-      
-      /* 全景照片 (宽高比 > 2) */
-      .photo-panorama {
-        width: 750px;
-        height: 312px;
-      }
-      
-      /* 超宽照片 (宽高比 > 3) */
-      .photo-ultra-wide {
-        width: 900px;
-        height: 250px;
-      }
-      
-      /* 超竖照片 (宽高比 < 0.6) */
-      .photo-ultra-tall {
-        width: 312px;
-        height: 562px;
-      }
-      
-      @media (max-width: 768px) {
-        .photo-gallery {
-          padding: 10px;
-          gap: 10px;
-        }
-        .photo-landscape, .photo-standard, .photo-portrait, .photo-panorama, .photo-ultra-wide, .photo-ultra-tall {
-          width: 100%;
-          height: 250px;
-        }
-      }
-    </style>
-  </head>
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="assets/photos-data.js" defer></script>
+  <script src="assets/data.js" defer></script>
+  <script src="assets/app.js" defer></script>
+</head>
+<body class="page-photography" data-page="photography">
+  <a class="skip-link" href="#main">Skip to content</a>
 
-  <body>
-    <table style="width:100%;max-width:1600px;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-      <tr style="padding:0px">
-        <td style="padding:0px">
-          <!-- Header -->
-          <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-            <tr style="padding:0px">
-              <td style="padding:2.5%;width:100%;vertical-align:middle">
-                <p class="name" style="text-align: center;">
-                  <a href="index.html" style="text-decoration:none;color:inherit;">← Back to Home</a>
-                </p>
-                <h2 style="text-align: center;">Photography Portfolio</h2>
-                <p style="text-align:center">
-                  Here are some of my photography works. I enjoy capturing moments from different perspectives and exploring various photographic styles.
-                </p>
-              </td>
-            </tr>
-          </tbody></table>
-          
-          <!-- Photo Gallery -->
-          <div class="photo-gallery">
-            <!-- favourite 文件夹优先展示，样式不变 -->
-            <!-- 20250528-DSC_1756-2.jpg -->
-            <div class="photo-item photo-landscape">
-              <img src="images/photography/favourite/20250528-DSC_1756-2.jpg" alt="摄影作品">
-              <div class="photo-caption">20250528-DSC_1756-2</div>
-            </div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <nav class="site-nav" aria-label="Primary">
+        <a class="nav-link" href="index.html">About</a>
+        <a class="nav-link" href="research.html">Research</a>
+        <a class="nav-link" href="photography.html" aria-current="page">Photography</a>
+      </nav>
+      <button type="button" class="theme-switch" data-theme-toggle aria-label="Toggle dark and light theme" title="Toggle theme (d)">
+        <span class="ts-dark">Dark</span>
+        <span class="ts-slash" aria-hidden="true">/</span>
+        <span class="ts-light">Light</span>
+      </button>
+    </div>
+  </header>
 
-            <!-- DSC_1893.jpg -->
-            <div class="photo-item photo-landscape">
-              <img src="images/photography/favourite/DSC_1893.jpg" alt="摄影作品">
-              <div class="photo-caption">DSC_1893</div>
-            </div>
-            <!-- 20250528-DSC_1579-2.jpg -->
-            <div class="photo-item photo-landscape">
-              <img src="images/photography/favourite/20250528-DSC_1579-2.jpg" alt="摄影作品">
-              <div class="photo-caption">20250528-DSC_1579-2</div>
-            </div>
-            <!-- 20250315-DSC_9826.jpg -->
-            <div class="photo-item photo-landscape">
-              <img src="images/photography/favourite/20250315-DSC_9826.jpg" alt="摄影作品">
-              <div class="photo-caption">20250315-DSC_9826</div>
-            </div>
-            
-            <!-- 20250315-DSC_9660.jpg -->
-            <div class="photo-item photo-landscape">
-              <img src="images/photography/favourite/20250315-DSC_9660.jpg" alt="摄影作品">
-              <div class="photo-caption">20250315-DSC_9660</div>
-            </div>
-            <!-- 20250124-DSC_8719-已增强-降噪.jpg -->
-            <div class="photo-item photo-landscape">
-              <img src="images/photography/favourite/20250124-DSC_8719-已增强-降噪.jpg" alt="摄影作品">
-              <div class="photo-caption">20250124-DSC_8719-已增强-降噪</div>
-            </div>
-            <!-- 20230822-DSC_5690.jpg -->
-            <div class="photo-item photo-landscape">
-              <img src="images/photography/favourite/20230822-DSC_5690.jpg" alt="摄影作品">
-              <div class="photo-caption">20230822-DSC_5690</div>
-            </div>
-            <!-- 20221224-DSC_2265.jpg -->
-            <div class="photo-item photo-landscape">
-              <img src="images/photography/favourite/20221224-DSC_2265.jpg" alt="摄影作品">
-              <div class="photo-caption">20221224-DSC_2265</div>
-            </div>
-            <!-- 20221220-DSC_1437-2.jpg -->
-            <div class="photo-item photo-landscape">
-              <img src="images/photography/favourite/20221220-DSC_1437-2.jpg" alt="摄影作品">
-              <div class="photo-caption">20221220-DSC_1437-2</div>
-            </div>
-            <!-- 20220729-DSC_9530-已增强-降噪-3.jpg -->
-            <div class="photo-item photo-landscape">
-              <img src="images/photography/favourite/20220729-DSC_9530-已增强-降噪-3.jpg" alt="摄影作品">
-              <div class="photo-caption">20220729-DSC_9530-已增强-降噪-3</div>
-            </div>
-                                    <!-- DSC_8262-Pano-2.jpg -->
-                                    <div class="photo-item photo-ultra-wide">
-                                      <img src="images/photography/favourite/DSC_8262-Pano-2.jpg" alt="全景照片">
-                                      <div class="photo-caption">DSC_8262-Pano-2</div>
-                                    </div>
-            <!-- 20220728-DSC_9180.jpg -->
-            <div class="photo-item photo-portrait">
-              <img src="images/photography/favourite/20220728-DSC_9180.jpg" alt="摄影作品">
-              <div class="photo-caption">20220728-DSC_9180</div>
-            </div>
+  <main id="main">
+    <section aria-labelledby="photo-title">
+      <div class="container page-hero">
+        <h1 id="photo-title">Photography</h1>
+        <p>
+          Landscapes, streets, and quiet light photographed between 2022 and 2026. Every frame is shown in its native aspect ratio — click any photograph for full-screen view.
+        </p>
+        <div class="filter-toolbar" id="photo-filters" role="group" aria-label="Filter photographs"></div>
+      </div>
+    </section>
 
-            <!-- photography文件夹下剩余图片，去除favourite中已出现的 -->
-            <!-- DSC_4845-已增强-降噪.jpg -->
-            <div class="photo-item photo-landscape">
-              <img src="images/photography/DSC_4845-已增强-降噪.jpg" alt="摄影作品">
-              <div class="photo-caption">DSC_4845-已增强-降噪</div>
-            </div>
-            <!-- DSC_6953-3.jpg -->
-            <div class="photo-item photo-landscape">
-              <img src="images/photography/DSC_6953-3.jpg" alt="摄影作品">
-              <div class="photo-caption">DSC_6953-3</div>
-            </div>
-            <!-- DSC_4637.jpg -->
-            <div class="photo-item photo-portrait">
-              <img src="images/photography/DSC_4637.jpg" alt="摄影作品">
-              <div class="photo-caption">DSC_4637</div>
-            </div>
-            <!-- DSC_3892-已增强-降噪-3.jpg -->
-            <div class="photo-item photo-landscape">
-              <img src="images/photography/DSC_3892-已增强-降噪-3.jpg" alt="摄影作品">
-              <div class="photo-caption">DSC_3892-已增强-降噪-3</div>
-            </div>
-            <!-- DSC_2918-编辑-2.jpg -->
-            <div class="photo-item photo-portrait">
-              <img src="images/photography/DSC_2918-编辑-2.jpg" alt="摄影作品">
-              <div class="photo-caption">DSC_2918-编辑-2</div>
-            </div>
-            <!-- DSC_1306.jpg -->
-            <div class="photo-item photo-landscape">
-              <img src="images/photography/DSC_1306.jpg" alt="摄影作品">
-              <div class="photo-caption">DSC_1306</div>
-            </div>
-            <!-- 20250527-DSC_1543-已增强-降噪-3.jpg -->
-            <div class="photo-item photo-landscape">
-              <img src="images/photography/20250527-DSC_1543-已增强-降噪-3.jpg" alt="摄影作品">
-              <div class="photo-caption">20250527-DSC_1543-已增强-降噪-3</div>
-            </div>
-            <!-- 20250526-DSC_1250.jpg -->
-            <div class="photo-item photo-landscape">
-              <img src="images/photography/20250526-DSC_1250.jpg" alt="摄影作品">
-              <div class="photo-caption">20250526-DSC_1250</div>
-            </div>
-            <!-- 20250525-DSC_0806.jpg -->
-            <div class="photo-item photo-portrait">
-              <img src="images/photography/20250525-DSC_0806.jpg" alt="摄影作品">
-              <div class="photo-caption">20250525-DSC_0806</div>
-            </div>
-            <!-- 20250524-DSC_0578.jpg -->
-            <div class="photo-item photo-landscape">
-              <img src="images/photography/20250524-DSC_0578.jpg" alt="摄影作品">
-              <div class="photo-caption">20250524-DSC_0578</div>
-            </div>
-            <!-- 20250126-DSC_8973-已增强-降噪.jpg -->
-            <div class="photo-item photo-landscape">
-              <img src="images/photography/20250126-DSC_8973-已增强-降噪.jpg" alt="摄影作品">
-              <div class="photo-caption">20250126-DSC_8973-已增强-降噪</div>
-            </div>
-            <!-- 20241115-DSC_7984-2.jpg -->
-            <div class="photo-item photo-landscape">
-              <img src="images/photography/20241115-DSC_7984-2.jpg" alt="摄影作品">
-              <div class="photo-caption">20241115-DSC_7984-2</div>
-            </div>
-            <!-- 20241113-DSC_7218.jpg -->
-            <div class="photo-item photo-landscape">
-              <img src="images/photography/20241113-DSC_7218.jpg" alt="摄影作品">
-              <div class="photo-caption">20241113-DSC_7218</div>
-            </div>
-            <!-- 20221222-DSC_1919-Pano.jpg -->
-            <div class="photo-item photo-panorama">
-              <img src="images/photography/20221222-DSC_1919-Pano.jpg" alt="全景照片">
-              <div class="photo-caption">20221222-DSC_1919-Pano</div>
-            </div>
-            <!-- 20220728-DSC_9060.jpg -->
-            <div class="photo-item photo-landscape">
-              <img src="images/photography/20220728-DSC_9060.jpg" alt="摄影作品">
-              <div class="photo-caption">20220728-DSC_9060</div>
-            </div>
-            <!-- 20220305-DSC_6491.jpg -->
-            <div class="photo-item photo-portrait">
-              <img src="images/photography/20220305-DSC_6491.jpg" alt="摄影作品">
-              <div class="photo-caption">20220305-DSC_6491</div>
-            </div>
-            <!-- 20220223-DSC_6469.jpg -->
-            <div class="photo-item photo-portrait">
-              <img src="images/photography/20220223-DSC_6469.jpg" alt="摄影作品">
-              <div class="photo-caption">20220223-DSC_6469</div>
-            </div>
+    <section aria-label="Gallery view options">
+      <div class="container sub-controls">
+        <span class="result-count" id="photo-count">49 photographs</span>
+        <div class="controls-right">
+          <button type="button" class="roll-btn" id="photo-shuffle-btn" title="Shuffle photo order (r)">
+            <span class="roll-glyph" aria-hidden="true">↻</span>
+            <span>Shuffle</span>
+          </button>
+          <span class="ctrl-sep" aria-hidden="true"></span>
+          <div class="segmented" role="group" aria-label="Sort order">
+            <button type="button" class="seg-btn is-active" data-photo-sort="random">Random</button>
+            <button type="button" class="seg-btn" data-photo-sort="latest">Latest</button>
           </div>
-          
-          <!-- Footer -->
-          <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-            <tr>
-              <td style="padding:0px">
-                <br>
-                <p style="text-align:center;font-size:small;">
-                  <a href="index.html">← Back to Home</a>
-                </p>
-              </td>
-            </tr>
-          </tbody></table>
-        </td>
-      </tr>
-    </table>
-  </body>
-</html> 
+          <span class="ctrl-sep" aria-hidden="true"></span>
+          <div class="segmented" role="group" aria-label="Gallery layout mode">
+            <button type="button" class="seg-btn is-active" data-photo-view="editorial">Masonry</button>
+            <button type="button" class="seg-btn" data-photo-view="contact">Contact Sheet</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-label="Photograph gallery">
+      <div class="container gallery-stage">
+        <div id="photo-gallery-root"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>© 2026 Yixuan Yang · <span data-photo-total>49</span> photographs (2022–2026)</span>
+      <div class="footer-links">
+        <a href="index.html">About</a>
+        <a href="research.html">Research</a>
+        <a href="mailto:arnoldyang97@gmail.com">Email</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

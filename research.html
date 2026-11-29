@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Research — Yixuan Yang</title>
+  <meta name="description" content="Publications and doctoral thesis by Yixuan Yang in MLLMs, 3D scene generation, robotics, and computer vision.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("yy-theme-v2");
+        document.documentElement.setAttribute("data-theme", t === "light" ? "light" : "dark");
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="assets/data.js" defer></script>
+  <script src="assets/app.js" defer></script>
+</head>
+<body class="page-research" data-page="research">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <nav class="site-nav" aria-label="Primary">
+        <a class="nav-link" href="index.html">About</a>
+        <a class="nav-link" href="research.html" aria-current="page">Research</a>
+        <a class="nav-link" href="photography.html">Photography</a>
+      </nav>
+      <button type="button" class="theme-switch" data-theme-toggle aria-label="Toggle dark and light theme" title="Toggle theme (d)">
+        <span class="ts-dark">Dark</span>
+        <span class="ts-slash" aria-hidden="true">/</span>
+        <span class="ts-light">Light</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section aria-labelledby="research-title">
+      <div class="container page-hero">
+        <h1 id="research-title">Research</h1>
+        <p>
+          Publications on MLLMs, LLM-driven &amp; code-based 3D generation, and embodied perception. Hover any demo card to preview, or click a figure to inspect.
+        </p>
+        <div class="filter-toolbar" id="research-filters" role="group" aria-label="Filter publications by topic"></div>
+      </div>
+    </section>
+
+    <section aria-label="Search and display controls">
+      <div class="container sub-controls">
+        <input type="search" id="research-search" class="search-input" placeholder="Filter by title, venue, author…" aria-label="Search publications">
+        <div class="controls-right">
+          <span class="result-count" id="research-count">15 of 15 papers</span>
+          <span class="ctrl-sep" aria-hidden="true"></span>
+          <div class="segmented" role="group" aria-label="Display layout">
+            <button type="button" class="seg-btn is-active" data-research-view="cards">Cards</button>
+            <button type="button" class="seg-btn" data-research-view="list">List</button>
+          </div>
+          <span class="ctrl-sep" aria-hidden="true"></span>
+          <a class="section-link" href="https://scholar.google.com/citations?user=PSq6nxcAAAAJ" target="_blank" rel="noopener">Google Scholar ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter" aria-label="Publications list">
+      <div class="container">
+        <div id="research-container"></div>
+        <p class="footnote-line">* denotes equal contribution.</p>
+
+        <a class="thesis-card" href="https://wrap.warwick.ac.uk/id/eprint/202527/" target="_blank" rel="noopener">
+          <div>
+            <p class="thesis-kicker">Doctoral Thesis · Department of Computer Science, University of Warwick · 2025</p>
+            <h2 class="thesis-title">A completion-centric perspective on indoor 3D tasks</h2>
+            <p class="thesis-sub">From object-level observations to scene-level semantics.</p>
+          </div>
+          <span class="ed-link" style="flex-shrink:0;">
+            <span>Read Thesis</span><span class="arr" aria-hidden="true">↗</span>
+          </span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>© 2026 Yixuan Yang · <span id="footer-clock"></span></span>
+      <div class="footer-links">
+        <a href="index.html">About</a>
+        <a href="photography.html">Photography</a>
+        <a href="mailto:arnoldyang97@gmail.com">Email</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
