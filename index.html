@@ -19,6 +19,7 @@
   <link rel="stylesheet" href="assets/fonts.css">
   <link rel="stylesheet" href="assets/styles.css">
   <script src="assets/photos-data.js" defer></script>
+  <script src="assets/world-dots.js" defer></script>
   <script src="assets/data.js" defer></script>
   <script src="assets/app.js" defer></script>
 </head>
@@ -184,18 +185,59 @@
       </div>
     </section>
 
-    <!-- Say Hi -->
+    <!-- Say Hi | Visitors (Balanced Editorial Split + Dotted World Map) -->
     <section class="chapter" id="contact" aria-labelledby="heading-contact">
-      <div class="container">
-        <div class="chapter-head">
-          <h2 class="section-title" id="heading-contact">Say Hi</h2>
+      <div class="container split-grid contact-split">
+        <div class="split-col">
+          <div class="chapter-head">
+            <h2 class="section-title" id="heading-contact">Say Hi</h2>
+            <span class="section-note">Contact</span>
+          </div>
+          <p class="contact-lead">
+            Open to research discussions, collaborations on MLLMs, 3D generation &amp; embodied AI, or talking photography.
+          </p>
+          <div class="say-hi-row">
+            <a class="big-email" href="mailto:arnoldyang97@gmail.com">arnoldyang97@gmail.com</a>
+            <button type="button" class="copy-inline-btn" data-copy-email>Copy email</button>
+          </div>
+          <div class="editorial-links contact-links">
+            <a class="ed-link" href="https://scholar.google.com/citations?user=PSq6nxcAAAAJ" target="_blank" rel="noopener">
+              <span>Google Scholar</span><span class="arr" aria-hidden="true">↗</span>
+            </a>
+            <a class="ed-link" href="https://github.com/YxuanAr" target="_blank" rel="noopener">
+              <span>GitHub</span><span class="arr" aria-hidden="true">↗</span>
+            </a>
+          </div>
         </div>
-        <p style="margin:0;color:var(--fg-secondary);font-size:15px;">
-          Open to research discussions, collaborations on MLLMs, 3D generation &amp; embodied AI, or talking photography.
-        </p>
-        <div class="say-hi-row">
-          <a class="big-email" href="mailto:arnoldyang97@gmail.com">arnoldyang97@gmail.com</a>
-          <button type="button" class="copy-inline-btn" data-copy-email>Copy email</button>
+
+        <div class="split-col" id="visitors">
+          <div class="chapter-head">
+            <h2 class="section-title" id="heading-visitors">Visitors</h2>
+            <span class="visitor-status" id="visitor-status">
+              <span class="visitor-status-dot" aria-hidden="true"></span>
+              <span id="visitor-status-text">Connecting</span>
+            </span>
+          </div>
+          <div class="visitor-map-wrap">
+            <div class="visitor-map-stage" id="visitor-map-stage" aria-label="World map of visitor locations"></div>
+            <div class="visitor-tooltip" id="visitor-tooltip" role="status" aria-live="polite"></div>
+          </div>
+          <div class="visitor-stats" id="visitor-stats">
+            <div class="v-stat">
+              <span class="v-stat-val" id="v-stat-visits">—</span>
+              <span class="v-stat-label">Visits</span>
+            </div>
+            <div class="v-stat">
+              <span class="v-stat-val" id="v-stat-countries">—</span>
+              <span class="v-stat-label">Countries</span>
+            </div>
+            <div class="v-stat v-stat-latest">
+              <span class="v-stat-val" id="v-stat-latest">—</span>
+              <span class="v-stat-label">Latest</span>
+            </div>
+          </div>
+          <button type="button" class="text-toggle-btn" id="visitor-log-toggle" hidden>Recent visits ↓</button>
+          <ul class="visitor-log" id="visitor-log" hidden></ul>
         </div>
       </div>
     </section>

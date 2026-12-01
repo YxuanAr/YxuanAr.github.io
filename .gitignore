@@ -2,3 +2,4 @@
 .vscode/
 photo-editor.html
 server.py
+visitor-worker/

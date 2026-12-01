@@ -1,5 +1,7 @@
 /* Structured content for Yixuan Yang's personal website */
 window.SITE_DATA = {
+  visitorEndpoint: "https://yxuanar-visitors.arnoldyang97-025.workers.dev",
+
   profile: {
     name: "Yixuan Yang",
     zhName: "杨翊玄",

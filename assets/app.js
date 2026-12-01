@@ -1165,6 +1165,250 @@
   }
 
   /* ========================================================================
+     Minimalist Dotted World Map & Live Cloudflare Worker Visitor Tracker
+     ======================================================================== */
+  function initVisitorTracker() {
+    const endpoint = (DATA.visitorEndpoint || "").trim().replace(/\/+$/, "");
+    const page = document.body.dataset.page || "home";
+    const pageLabelMap = { home: "/", research: "/research", photography: "/photography" };
+    const pagePath = pageLabelMap[page] || "/";
+    const isLocal = location.hostname === "127.0.0.1" || location.hostname === "localhost" || location.protocol === "file:";
+
+    // On subpages, silently record a single session-deduped hit when Worker is wired
+    const mapStage = document.getElementById("visitor-map-stage");
+    if (!mapStage) {
+      if (endpoint && !isLocal) {
+        const hitKey = `yy-hit-${page}`;
+        try {
+          if (!sessionStorage.getItem(hitKey)) {
+            sessionStorage.setItem(hitKey, "1");
+            fetch(`${endpoint}/api/hit`, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ page: pagePath }),
+              keepalive: true
+            }).catch(() => {});
+          }
+        } catch {}
+      }
+      return;
+    }
+
+    const statusEl = document.getElementById("visitor-status");
+    const statusText = document.getElementById("visitor-status-text");
+    const tooltipEl = document.getElementById("visitor-tooltip");
+    const visitsEl = document.getElementById("v-stat-visits");
+    const countriesEl = document.getElementById("v-stat-countries");
+    const latestEl = document.getElementById("v-stat-latest");
+    const logToggle = document.getElementById("visitor-log-toggle");
+    const logEl = document.getElementById("visitor-log");
+
+    let regionNames = null;
+    try {
+      regionNames = new Intl.DisplayNames(["en"], { type: "region" });
+    } catch {}
+
+    function countryName(code) {
+      if (!code) return "";
+      const shortMap = { US: "USA", GB: "UK", CN: "China", HK: "Hong Kong", SG: "Singapore" };
+      if (shortMap[code]) return shortMap[code];
+      try { return (regionNames && regionNames.of(code)) || code; } catch { return code; }
+    }
+
+    function formatPlace(item) {
+      if (!item) return "—";
+      const cName = countryName(item.country);
+      if (item.city && cName) return `${item.city}, ${cName}`;
+      return item.city || cName || "Unknown";
+    }
+
+    function formatRelative(iso) {
+      if (!iso) return "";
+      const diffSec = Math.max(0, Math.round((Date.now() - new Date(iso).getTime()) / 1000));
+      if (diffSec < 60) return "just now";
+      if (diffSec < 3600) return `${Math.floor(diffSec / 60)}m ago`;
+      if (diffSec < 86400) return `${Math.floor(diffSec / 3600)}h ago`;
+      const days = Math.floor(diffSec / 86400);
+      if (days < 30) return `${days}d ago`;
+      return iso.slice(0, 10);
+    }
+
+    function friendlyPage(p) {
+      if (!p || p === "/") return "Home";
+      if (p.includes("research")) return "Research";
+      if (p.includes("photo")) return "Photography";
+      return p;
+    }
+
+    function renderDottedMap(places, latestPlaceKey) {
+      const world = window.WORLD_DOT_MAP;
+      if (!world) return;
+      const W = 648;
+      const H = 276;
+      const padX = 8;
+      const padY = 8;
+      const mw = W - padX * 2;
+      const mh = H - padY * 2;
+      const { cols, rows, latMin, latMax, lonMin, lonMax, hexRows } = world;
+
+      const landDots = [];
+      for (let r = 0; r < rows; r++) {
+        const hex = hexRows[r] || "";
+        const y = (padY + ((r + 0.5) / rows) * mh).toFixed(1);
+        for (let hIdx = 0; hIdx < hex.length; hIdx++) {
+          const nibble = parseInt(hex[hIdx], 16);
+          if (!nibble) continue;
+          for (let bit = 0; bit < 4; bit++) {
+            if (nibble & (8 >> bit)) {
+              const c = hIdx * 4 + bit;
+              const x = (padX + ((c + 0.5) / cols) * mw).toFixed(1);
+              landDots.push(`<circle class="map-land-dot" cx="${x}" cy="${y}" r="1.25"/>`);
+            }
+          }
+        }
+      }
+
+      const maxCount = Math.max(1, ...places.map((p) => p.count || 1));
+      const beacons = places
+        .filter((p) => Number.isFinite(p.lat) && Number.isFinite(p.lon))
+        .map((p, idx) => {
+          const clampedLat = Math.max(latMin, Math.min(latMax, p.lat));
+          const x = padX + ((p.lon - lonMin) / (lonMax - lonMin)) * mw;
+          const y = padY + ((latMax - clampedLat) / (latMax - latMin)) * mh;
+          const ratio = Math.log1p(p.count || 1) / Math.log1p(maxCount);
+          const coreR = 2.4 + ratio * 2.1;
+          const haloR = coreR + 3.4;
+          const key = `${p.city || ""}|${p.country || ""}`;
+          const isLatest = latestPlaceKey && key === latestPlaceKey;
+          const label = `${formatPlace(p)} · ${p.count} ${p.count === 1 ? "visit" : "visits"}`;
+          return `
+            <g class="map-beacon-hit" tabindex="0" data-tip="${escapeHtml(label)}" data-px="${(x / W) * 100}" data-py="${(y / H) * 100}" aria-label="${escapeHtml(label)}">
+              ${isLatest ? `<circle class="map-beacon-pulse" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(coreR + 1.5).toFixed(1)}"/>` : ""}
+              <circle class="map-beacon-halo" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${haloR.toFixed(1)}"/>
+              <circle class="map-beacon-core" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${coreR.toFixed(1)}"/>
+              <circle class="map-beacon-center" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(coreR * 0.38).toFixed(1)}"/>
+            </g>`;
+        });
+
+      mapStage.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Dotted world map showing visitor cities">${landDots.join("")}${beacons.join("")}</svg>`;
+
+      if (tooltipEl) {
+        const showTip = (g) => {
+          tooltipEl.textContent = g.dataset.tip || "";
+          tooltipEl.style.left = `${g.dataset.px}%`;
+          tooltipEl.style.top = `${g.dataset.py}%`;
+          tooltipEl.classList.add("is-visible");
+        };
+        const hideTip = () => tooltipEl.classList.remove("is-visible");
+        mapStage.querySelectorAll(".map-beacon-hit").forEach((g) => {
+          g.addEventListener("mouseenter", () => showTip(g));
+          g.addEventListener("focus", () => showTip(g));
+          g.addEventListener("mouseleave", hideTip);
+          g.addEventListener("blur", hideTip);
+        });
+      }
+    }
+
+    function applyVisitorPayload(payload, isLive) {
+      const places = Array.isArray(payload.places) ? payload.places : [];
+      const recent = Array.isArray(payload.recent) ? payload.recent : [];
+      const latest = recent[0] || places[0] || null;
+      const latestKey = latest ? `${latest.city || ""}|${latest.country || ""}` : "";
+
+      renderDottedMap(places, latestKey);
+
+      if (statusEl && statusText) {
+        statusEl.classList.toggle("is-live", Boolean(isLive));
+        statusText.textContent = isLive ? "Live" : "Preview";
+      }
+      if (visitsEl) visitsEl.textContent = Number(payload.totalVisits || 0).toLocaleString();
+      if (countriesEl) countriesEl.textContent = String(payload.countryCount || 0);
+      if (latestEl) latestEl.textContent = latest ? formatPlace(latest) : "—";
+
+      if (logEl && logToggle && recent.length) {
+        const visibleRecent = recent.slice(0, 8);
+        logEl.innerHTML = visibleRecent
+          .map(
+            (r) => `
+            <li class="visitor-log-row">
+              <span class="v-log-time">${escapeHtml(formatRelative(r.ts))}</span>
+              <span class="v-log-place">${escapeHtml(formatPlace(r))}</span>
+              <span class="v-log-page">${escapeHtml(friendlyPage(r.page))}</span>
+            </li>`
+          )
+          .join("");
+        logToggle.hidden = false;
+        logToggle.textContent = `Recent visits (${visibleRecent.length}) ↓`;
+        logToggle.onclick = () => {
+          const isHidden = logEl.hidden;
+          logEl.hidden = !isHidden;
+          logToggle.textContent = isHidden ? "Hide recent ↑" : `Recent visits (${visibleRecent.length}) ↓`;
+        };
+      }
+    }
+
+    // Realistic preview sample shown ONLY on localhost before Cloudflare Worker URL is wired
+    const LOCAL_PREVIEW_SAMPLE = {
+      totalVisits: 128,
+      countryCount: 8,
+      places: [
+        { city: "Shanghai", country: "CN", lat: 31.23, lon: 121.47, count: 36 },
+        { city: "London", country: "GB", lat: 51.51, lon: -0.13, count: 22 },
+        { city: "San Diego", country: "US", lat: 32.72, lon: -117.16, count: 18 },
+        { city: "Tokyo", country: "JP", lat: 35.68, lon: 139.69, count: 15 },
+        { city: "New York", country: "US", lat: 40.71, lon: -74.01, count: 12 },
+        { city: "Zurich", country: "CH", lat: 47.37, lon: 8.54, count: 9 },
+        { city: "Singapore", country: "SG", lat: 1.35, lon: 103.82, count: 9 },
+        { city: "Rome", country: "IT", lat: 41.9, lon: 12.5, count: 7 }
+      ],
+      recent: [
+        { city: "London", country: "GB", page: "/", ts: new Date(Date.now() - 4 * 60000).toISOString() },
+        { city: "Shanghai", country: "CN", page: "/research", ts: new Date(Date.now() - 38 * 60000).toISOString() },
+        { city: "San Diego", country: "US", page: "/photography", ts: new Date(Date.now() - 2 * 3600000).toISOString() },
+        { city: "Tokyo", country: "JP", page: "/", ts: new Date(Date.now() - 5 * 3600000).toISOString() },
+        { city: "Zurich", country: "CH", page: "/research", ts: new Date(Date.now() - 11 * 3600000).toISOString() },
+        { city: "New York", country: "US", page: "/", ts: new Date(Date.now() - 22 * 3600000).toISOString() }
+      ]
+    };
+
+    if (!endpoint) {
+      if (isLocal) {
+        applyVisitorPayload(LOCAL_PREVIEW_SAMPLE, false);
+      } else {
+        renderDottedMap([], "");
+        if (statusText) statusText.textContent = "Awaiting Worker";
+      }
+      return;
+    }
+
+    // Live Cloudflare Worker mode: record hit once per session+page, otherwise read stats
+    const hitKey = `yy-hit-${page}`;
+    let alreadyHit = false;
+    try { alreadyHit = Boolean(sessionStorage.getItem(hitKey)); } catch {}
+
+    const reqPromise = (!alreadyHit && !isLocal)
+      ? fetch(`${endpoint}/api/hit`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ page: pagePath })
+        }).then((r) => {
+          try { sessionStorage.setItem(hitKey, "1"); } catch {}
+          return r.json();
+        })
+      : fetch(`${endpoint}/api/stats`).then((r) => r.json());
+
+    // Draw clean empty land map immediately while network resolves
+    renderDottedMap([], "");
+    reqPromise
+      .then((data) => {
+        if (data && data.ok) applyVisitorPayload(data, true);
+      })
+      .catch(() => {
+        if (statusText) statusText.textContent = "Offline";
+      });
+  }
+
+  /* ========================================================================
      Bootstrap
      ======================================================================== */
   initGlobalChrome();
@@ -1172,4 +1416,5 @@
   if (page === "home") initHomePage();
   else if (page === "research") initResearchPage();
   else if (page === "photography") initPhotographyPage();
+  initVisitorTracker();
 })();
