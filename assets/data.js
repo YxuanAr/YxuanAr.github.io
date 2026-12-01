@@ -9,8 +9,7 @@ window.SITE_DATA = {
     focus: "MLLM · LLM-driven & Code-based 3D Generation",
     email: "arnoldyang97@gmail.com",
     scholar: "https://scholar.google.com/citations?user=PSq6nxcAAAAJ",
-    github: "https://github.com/YxuanAr",
-    thesisUrl: "https://wrap.warwick.ac.uk/id/eprint/202527/"
+    github: "https://github.com/YxuanAr"
   },
 
   news: [
@@ -56,7 +55,7 @@ window.SITE_DATA = {
       date: "2026.05",
       badge: "Ph.D.",
       text: "Graduated with a Ph.D. in Computer Science from the University of Warwick.",
-      href: "https://wrap.warwick.ac.uk/id/eprint/202527/",
+      href: "https://warwick.ac.uk/fac/sci/dcs/",
       external: true,
       earlier: true
     },
@@ -420,14 +419,6 @@ window.SITE_DATA = {
       bibtex: `@inproceedings{yang2018shallow,\n  title={A Shallow ResNet with Layer Enhancement for Image-Based Particle Pollution Estimation},\n  author={Yang, Wenwen and Feng, Jun and Bo, Qirong and Yang, Yixuan and Jiang, Bo},\n  booktitle={Chinese Conference on Pattern Recognition and Computer Vision (PRCV)},\n  year={2018}\n}`
     }
   ],
-
-  thesis: {
-    title: "A completion-centric perspective on indoor 3D tasks",
-    subtitle: "From object-level observations to scene-level semantics.",
-    institution: "Department of Computer Science, University of Warwick",
-    year: "2025",
-    url: "https://wrap.warwick.ac.uk/id/eprint/202527/"
-  },
 
   photos: window.SITE_PHOTOS || []
 };

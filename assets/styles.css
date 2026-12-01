@@ -1054,45 +1054,6 @@ h1, h2, h3 { text-wrap: balance; }
   color: var(--fg-muted);
 }
 
-/* Doctoral Thesis Band */
-.thesis-card {
-  margin-top: 44px;
-  padding: 24px 0;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  transition: border-color 0.2s ease;
-}
-
-.thesis-card:hover { border-color: var(--border-hover); }
-
-.thesis-kicker {
-  margin: 0 0 5px;
-  font-size: 10.5px;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--fg-muted);
-}
-
-.thesis-title {
-  margin: 0 0 4px;
-  font-family: var(--display);
-  font-size: 24px;
-  font-weight: 400;
-  line-height: 1.2;
-  color: var(--fg);
-}
-
-.thesis-sub {
-  margin: 0;
-  font-size: 14px;
-  color: var(--fg-secondary);
-}
-
 /* ==========================================================================
    Subpage Editorial Hero & Minimal Controls (Research + Photography)
    ========================================================================== */
@@ -1834,7 +1795,6 @@ h1, h2, h3 { text-wrap: balance; }
   .pano-feature { aspect-ratio: 2.3 / 1; }
   .pano-feature-title { font-size: 20px; }
   .plate-caption { display: none; }
-  .thesis-card { flex-direction: column; align-items: flex-start; }
   .masonry-cluster { grid-template-columns: 1fr; gap: 12px; }
   .masonry-col { gap: 12px; }
   .contact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 12px; }
