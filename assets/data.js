@@ -15,6 +15,12 @@ window.SITE_DATA = {
 
   news: [
     {
+      date: "2026.12",
+      badge: "AAAI",
+      text: "DreamTraj (generating 6-DoF object trajectories from video diffusion latents) was accepted to AAAI 2027.",
+      href: "research.html#dream"
+    },
+    {
       date: "2026.11",
       badge: "ACM MM",
       text: "ArtiWorld (LLM-driven articulation of 3D scene objects) appeared at ACM Multimedia 2026.",
@@ -25,12 +31,6 @@ window.SITE_DATA = {
       badge: "EMNLP Findings",
       text: "Toward Native Multimodal Modeling: A Roadmap appeared in Findings of EMNLP 2026.",
       href: "research.html#roadmap"
-    },
-    {
-      date: "2026.08",
-      badge: "arXiv",
-      text: "Released DreamTraj: generating 6-DoF object trajectories from video diffusion latents.",
-      href: "research.html#dream"
     },
     {
       date: "2026.07",
@@ -101,6 +101,28 @@ window.SITE_DATA = {
   /* Strictly ordered reverse-chronologically (newest first) */
   publications: [
     {
+      id: "dream",
+      name: "DreamTraj",
+      title: "DreamTraj: Generating 6-DoF Object Trajectories by Reading Unrendered Video Diffusion Latents",
+      year: 2027,
+      date: "2027-02",
+      venue: "AAAI 2027",
+      topic: "Robotics & Dynamics",
+      tags: ["6-DoF Motion", "Video Diffusion", "Latents"],
+      featured: false,
+      authors: "Tongsheng Ding, Zhen Luo, Yixuan Yang, Boyu Wang, Luyang Xie, Jinyu Yang, Feng Zheng",
+      summary: "Predicts 6-DoF object motion trajectories directly from intermediate video diffusion latents without full pixel rendering.",
+      mediaType: "video",
+      media: "assets/research/dream.mp4",
+      poster: "assets/research/dream.webp",
+      darkMedia: true,
+      links: [
+        { label: "Paper", url: "https://arxiv.org/abs/2608.00486" },
+        { label: "Project", url: "https://whathappen0.github.io/DreamTraj/" }
+      ],
+      bibtex: `@inproceedings{ding2027dreamtraj,\n  title={DreamTraj: Generating 6-DoF Object Trajectories by Reading Unrendered Video Diffusion Latents},\n  author={Ding, Tongsheng and Luo, Zhen and Yang, Yixuan and Wang, Boyu and Xie, Luyang and Yang, Jinyu and Zheng, Feng},\n  booktitle={Proceedings of the AAAI Conference on Artificial Intelligence (AAAI)},\n  year={2027}\n}`
+    },
+    {
       id: "artiworld",
       name: "ArtiWorld",
       title: "ArtiWorld: LLM-Driven Articulation of 3D Objects in Scenes",
@@ -141,28 +163,6 @@ window.SITE_DATA = {
         { label: "Project", url: "https://nmm-roadmap.github.io/" }
       ],
       bibtex: `@inproceedings{an2026native,\n  title={Toward Native Multimodal Modeling: A Roadmap},\n  author={An, Siyu and Lu, Junru and Dong, Junnan and others},\n  booktitle={Findings of the Association for Computational Linguistics: EMNLP},\n  year={2026}\n}`
-    },
-    {
-      id: "dream",
-      name: "DreamTraj",
-      title: "DreamTraj: Generating 6-DoF Object Trajectories by Reading Unrendered Video Diffusion Latents",
-      year: 2026,
-      date: "2026-08",
-      venue: "arXiv 2026",
-      topic: "Robotics & Dynamics",
-      tags: ["6-DoF Motion", "Video Diffusion", "Latents"],
-      featured: false,
-      authors: "Tongsheng Ding, Zhen Luo, Yixuan Yang, Boyu Wang, Luyang Xie, Jinyu Yang, Feng Zheng",
-      summary: "Predicts 6-DoF object motion trajectories directly from intermediate video diffusion latents without full pixel rendering.",
-      mediaType: "video",
-      media: "assets/research/dream.mp4",
-      poster: "assets/research/dream.webp",
-      darkMedia: true,
-      links: [
-        { label: "Paper", url: "https://arxiv.org/abs/2608.00486" },
-        { label: "Project", url: "https://whathappen0.github.io/DreamTraj/" }
-      ],
-      bibtex: `@article{ding2026dreamtraj,\n  title={DreamTraj: Generating 6-DoF Object Trajectories by Reading Unrendered Video Diffusion Latents},\n  author={Ding, Tongsheng and Luo, Zhen and Yang, Yixuan and Wang, Boyu and Xie, Luyang and Yang, Jinyu and Zheng, Feng},\n  journal={arXiv preprint arXiv:2608.00486},\n  year={2026}\n}`
     },
     {
       id: "stable",

@@ -5,7 +5,7 @@
   if (!DATA) return;
 
   const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-  const TOP_VENUES = ["ICML", "NeurIPS", "ACM MM", "IROS", "IEEE TMM", "IEEE TIP", "EMNLP"];
+  const TOP_VENUES = ["AAAI", "ICML", "NeurIPS", "ACM MM", "IROS", "IEEE TMM", "IEEE TIP", "EMNLP"];
 
   function escapeHtml(str) {
     return String(str)
