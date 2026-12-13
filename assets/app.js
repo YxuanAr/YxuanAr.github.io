@@ -1167,32 +1167,125 @@
   /* ========================================================================
      Minimalist Dotted World Map & Live Cloudflare Worker Visitor Tracker
      ======================================================================== */
+  // Only count visible pages on the published site. A read never counts as a hit.
+  function trackingDisabled() {
+    const optKey = "yy-visits-disabled";
+    const url = new URL(location.href);
+    const setting = url.searchParams.get("visits");
+    const change = setting === "off" || setting === "on";
+    let disabled = setting === "off";
+    try {
+      if (change) {
+        if (disabled) localStorage.setItem(optKey, "1");
+        else localStorage.removeItem(optKey);
+        url.searchParams.delete("visits");
+        history.replaceState(history.state, "", url);
+        showToast(disabled ? "This browser is excluded from visitor counts" : "Visitor counting restored");
+      }
+      disabled = localStorage.getItem(optKey) === "1";
+    } catch {
+      if (change) showToast("Browser storage unavailable. This setting applies to this page only.");
+    }
+    return disabled;
+  }
+
+  function dailyBrowserId() {
+    // Rotate at midnight in Shanghai. No cross-day identifier or fingerprint.
+    const day = Math.floor((Date.now() + 8 * 3600000) / 86400000);
+    const key = "yy-browser-day";
+    try {
+      const saved = localStorage.getItem(key) || "";
+      if (saved.startsWith(day + ":")) return saved.slice(saved.indexOf(":") + 1);
+      const bytes = crypto.getRandomValues(new Uint8Array(16));
+      const id = Array.from(bytes, n => n.toString(16).padStart(2, "0")).join("");
+      localStorage.setItem(key, day + ":" + id);
+      return id;
+    } catch {
+      // The Worker can still estimate daily visits when storage is unavailable.
+      return null;
+    }
+  }
+
+  async function fetchVisitors(endpoint, hit) {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 9000);
+    try {
+      const response = await fetch(endpoint + (hit ? "/api/hit" : "/api/stats"), {
+        method: hit ? "POST" : "GET",
+        // A simple text/plain POST avoids a preflight when a reader navigates away.
+        body: hit ? JSON.stringify(hit) : undefined,
+        keepalive: Boolean(hit),
+        credentials: "omit",
+        referrerPolicy: "no-referrer",
+        signal: controller.signal
+      });
+      if (!response.ok) throw new Error("Visitor service unavailable");
+      const data = await response.json();
+      if (!data.ok) throw new Error("Visitor service unavailable");
+      return data;
+    } finally {
+      clearTimeout(timeout);
+    }
+  }
+
   function initVisitorTracker() {
     const endpoint = (DATA.visitorEndpoint || "").trim().replace(/\/+$/, "");
-    const page = document.body.dataset.page || "home";
-    const pageLabelMap = { home: "/", research: "/research", photography: "/photography" };
-    const pagePath = pageLabelMap[page] || "/";
-    const isLocal = location.hostname === "127.0.0.1" || location.hostname === "localhost" || location.protocol === "file:";
-
-    // On subpages, silently record a single session-deduped hit when Worker is wired
+    const page = document.body.dataset.page;
+    const pagePath = { home: "/", research: "/research", photography: "/photography" }[page];
     const mapStage = document.getElementById("visitor-map-stage");
-    if (!mapStage) {
-      if (endpoint && !isLocal) {
-        const hitKey = `yy-hit-${page}`;
-        try {
-          if (!sessionStorage.getItem(hitKey)) {
-            sessionStorage.setItem(hitKey, "1");
-            fetch(`${endpoint}/api/hit`, {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ page: pagePath }),
-              keepalive: true
-            }).catch(() => {});
-          }
-        } catch {}
+    const published = location.origin === "https://yxuanar.github.io";
+    let excluded = published && trackingDisabled();
+    const canCount = published && pagePath && !navigator.webdriver;
+
+    async function update(count) {
+      if (count) {
+        // A second tab may have opted out while this one was in the background.
+        excluded = excluded || trackingDisabled();
+        count = !excluded;
       }
-      return;
+      if (count) {
+        // Serialize creation of the first ID when several tabs open together.
+        let browserId;
+        try {
+          browserId = navigator.locks
+            ? await navigator.locks.request("yy-browser-day", dailyBrowserId)
+            : dailyBrowserId();
+        } catch { browserId = dailyBrowserId(); }
+        const hit = { page: pagePath, browserId };
+        // The server deduplicates retries, refreshes and parallel tabs together.
+        for (let attempt = 0; attempt < 2; attempt++) {
+          try {
+            const data = await fetchVisitors(endpoint, hit);
+            if (mapStage) applyVisitorPayload(data, true);
+            return;
+          } catch {
+            if (!attempt) await new Promise(resolve => setTimeout(resolve, 1200));
+          }
+        }
+      }
+      if (!mapStage) return;
+      try {
+        applyVisitorPayload(await fetchVisitors(endpoint), true);
+        if (count && statusText) statusText.textContent = "Read only";
+      } catch {
+        if (statusText) statusText.textContent = "Offline";
+      }
     }
+
+    function start() {
+      if (document.visibilityState === "hidden" || document.prerendering) return;
+      document.removeEventListener("visibilitychange", start);
+      document.removeEventListener("prerenderingchange", start);
+      update(canCount && !excluded);
+    }
+
+    if (endpoint && (mapStage || canCount)) {
+      document.addEventListener("visibilitychange", start);
+      document.addEventListener("prerenderingchange", start);
+      // Allow the map controls to initialize before starting any requests.
+      queueMicrotask(start);
+    }
+    if (!mapStage) return;
 
     const statusEl = document.getElementById("visitor-status");
     const statusText = document.getElementById("visitor-status-text");
@@ -1216,7 +1309,7 @@
     function formatPlace(item) {
       if (!item) return "—";
       const cName = countryName(item.country);
-      if (item.city && cName) return `${item.city}, ${cName}`;
+      if (item.city && cName && item.city !== cName) return `${item.city}, ${cName}`;
       return item.city || cName || "Unknown";
     }
 
@@ -1258,7 +1351,7 @@
           const ratio = Math.log1p(p.count || 1) / Math.log1p(maxCount);
           const coreR = 2.4 + ratio * 2.1;
           const haloR = coreR + 3.4;
-          const label = `${formatPlace(p)} · ${p.count} ${p.count === 1 ? "visit" : "visits"}`;
+          const label = `${formatPlace(p)} · ${p.count} ${p.count === 1 ? "view" : "views"}`;
           return `
             <g class="map-beacon-hit" tabindex="0" data-tip="${escapeHtml(label)}" data-px="${(x / W) * 100}" data-py="${(y / H) * 100}" aria-label="${escapeHtml(label)}">
               <circle class="map-beacon-halo" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${haloR.toFixed(1)}"/>
@@ -1292,17 +1385,17 @@
 
       if (statusEl && statusText) {
         statusEl.classList.toggle("is-live", Boolean(isLive));
-        statusText.textContent = isLive ? "Live" : "Preview";
+        statusText.textContent = excluded ? "Excluded" : isLive ? "Live" : "Preview";
       }
       if (visitsEl) visitsEl.textContent = Number(payload.totalVisits || 0).toLocaleString();
-      if (uniqueEl) uniqueEl.textContent = Number(payload.uniqueVisitors || 0).toLocaleString();
+      if (uniqueEl) uniqueEl.textContent = Number.isInteger(payload.todayVisitors) ? payload.todayVisitors.toLocaleString() : "—";
       if (countriesEl) countriesEl.textContent = String(payload.countryCount || 0);
     }
 
     const LOCAL_PREVIEW_SAMPLE = {
       totalVisits: 128,
-      uniqueVisitors: 84,
-      countryCount: 8,
+      todayVisitors: 8,
+      countryCount: 7,
       places: [
         { city: "Shanghai", country: "CN", lat: 31.23, lon: 121.47, count: 36 },
         { city: "London", country: "GB", lat: 51.51, lon: -0.13, count: 22 },
@@ -1316,7 +1409,7 @@
     };
 
     if (!endpoint) {
-      if (isLocal) {
+      if (!published) {
         applyVisitorPayload(LOCAL_PREVIEW_SAMPLE, false);
       } else {
         renderDottedMap([]);
@@ -1325,29 +1418,13 @@
       return;
     }
 
-    const hitKey = `yy-hit-${page}`;
-    let alreadyHit = false;
-    try { alreadyHit = Boolean(sessionStorage.getItem(hitKey)); } catch {}
-
-    const reqPromise = (!alreadyHit && !isLocal)
-      ? fetch(`${endpoint}/api/hit`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ page: pagePath })
-        }).then((r) => {
-          try { sessionStorage.setItem(hitKey, "1"); } catch {}
-          return r.json();
-        })
-      : fetch(`${endpoint}/api/stats`).then((r) => r.json());
-
     renderDottedMap([]);
-    reqPromise
-      .then((data) => {
-        if (data && data.ok) applyVisitorPayload(data, true);
-      })
-      .catch(() => {
-        if (statusText) statusText.textContent = "Offline";
-      });
+    // Returning from another page via the back/forward cache needs fresh totals only.
+    window.addEventListener("pageshow", (event) => {
+      if (!event.persisted) return;
+      excluded = published && trackingDisabled();
+      update(false);
+    });
   }
 
   /* ========================================================================

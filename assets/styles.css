@@ -1875,6 +1875,13 @@ h1, h2, h3 { text-wrap: balance; }
   opacity: 1;
 }
 
+.visitor-note {
+  margin: 12px 0 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--fg-muted);
+}
+
 .visitor-stats {
   display: grid;
   grid-template-columns: repeat(3, auto);

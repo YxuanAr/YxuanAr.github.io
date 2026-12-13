@@ -21,7 +21,7 @@
   <script src="assets/photos-data.js" defer></script>
   <script src="assets/world-dots.js" defer></script>
   <script src="assets/data.js" defer></script>
-  <script src="assets/app.js" defer></script>
+  <script src="assets/app.js?v=20261213" defer></script>
 </head>
 <body data-page="home">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -218,24 +218,25 @@
               <span id="visitor-status-text">Connecting</span>
             </span>
           </div>
-          <div class="visitor-map-wrap">
-            <div class="visitor-map-stage" id="visitor-map-stage" aria-label="World map of visitor locations"></div>
+          <div class="visitor-map-wrap" title="Approximate network locations. VPNs and proxies may change the city shown.">
+            <div class="visitor-map-stage" id="visitor-map-stage" aria-label="Approximate locations of network exits"></div>
             <div class="visitor-tooltip" id="visitor-tooltip" role="status" aria-live="polite"></div>
           </div>
           <div class="visitor-stats" id="visitor-stats">
             <div class="v-stat">
               <span class="v-stat-val" id="v-stat-visits">—</span>
-              <span class="v-stat-label">Visits</span>
+              <span class="v-stat-label" title="Total page views, excluding quick repeats">Views</span>
             </div>
             <div class="v-stat">
               <span class="v-stat-val" id="v-stat-unique">—</span>
-              <span class="v-stat-label">Visitors</span>
+              <span class="v-stat-label" title="Estimated distinct browsers today, Shanghai time">Visitors today</span>
             </div>
             <div class="v-stat">
               <span class="v-stat-val" id="v-stat-countries">—</span>
-              <span class="v-stat-label">Countries</span>
+              <span class="v-stat-label" title="Countries and regions">Regions</span>
             </div>
           </div>
+          <p class="visitor-note">Locations are approximate and may reflect a VPN or proxy.</p>
         </div>
       </div>
     </section>
