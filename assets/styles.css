@@ -98,7 +98,7 @@ h1, h2, h3 { text-wrap: balance; }
 .skip-link:focus { left: 12px; }
 
 /* ==========================================================================
-   Unified Container & Chapter Rhythm (Identical Width Across All 3 Pages)
+   Unified Container & Chapter Rhythm (Identical Width Across All Pages)
    ========================================================================== */
 
 .container {
@@ -1057,7 +1057,7 @@ h1, h2, h3 { text-wrap: balance; }
 }
 
 /* ==========================================================================
-   Subpage Editorial Hero & Minimal Controls (Research + Photography)
+   Subpage Editorial Hero & Minimal Controls (Research + Photography + Blog)
    ========================================================================== */
 
 .page-hero {
@@ -1954,6 +1954,19 @@ h1, h2, h3 { text-wrap: balance; }
   .lb-prev { left: 8px; }
   .lb-next { right: 8px; }
   .lb-date { display: none; }
+}
+
+@media (max-width: 560px) {
+  .header-inner { max-width: 100%; gap: 8px; }
+  .site-nav { gap: clamp(10px, 3.6vw, 18px); }
+  .theme-switch { gap: 5px; font-size: 12px; }
+  .footer-links { flex-wrap: wrap; gap: 10px 16px; }
+}
+@media (max-width: 380px) {
+  .nav-link { font-size: 12px; }
+  .site-nav { gap: 10px; }
+  .theme-switch { gap: 3px; font-size: 11px; }
+  .header-inner { padding-inline: 12px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

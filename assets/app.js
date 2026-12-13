@@ -118,6 +118,10 @@
       btn.addEventListener("click", () => copyText(DATA.profile.email, "Email copied"));
     });
 
+    document.querySelector("[data-copy-post]")?.addEventListener("click", () => {
+      copyText(location.origin + location.pathname, "Link copied");
+    });
+
     document.querySelectorAll("[data-photo-total]").forEach((el) => {
       el.textContent = String(DATA.photos.length);
     });
@@ -1231,7 +1235,9 @@
   function initVisitorTracker() {
     const endpoint = (DATA.visitorEndpoint || "").trim().replace(/\/+$/, "");
     const page = document.body.dataset.page;
-    const pagePath = { home: "/", research: "/research", photography: "/photography" }[page];
+    const pagePath = page === "post"
+      ? "/posts/" + document.body.dataset.slug
+      : { home: "/", research: "/research", photography: "/photography", blog: "/blog" }[page];
     const mapStage = document.getElementById("visitor-map-stage");
     const published = location.origin === "https://yxuanar.github.io";
     let excluded = published && trackingDisabled();

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blog — Yixuan Yang</title>
+  <meta name="description" content="Notes on research, photography, and travel by Yixuan Yang.">
+  <link rel="canonical" href="https://yxuanar.github.io/blog.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Blog — Yixuan Yang">
+  <meta property="og:description" content="Notes on research, photography, and travel by Yixuan Yang.">
+  <meta property="og:url" content="https://yxuanar.github.io/blog.html">
+  <meta property="og:image" content="https://yxuanar.github.io/assets/photos/new-16-3200.webp">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("yy-theme-v2");
+        document.documentElement.setAttribute("data-theme", t === "light" ? "light" : "dark");
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="assets/styles.css?v=20261213b">
+  <script src="assets/data.js" defer></script>
+  <script src="assets/app.js?v=20261213b" defer></script>
+  <link rel="stylesheet" href="assets/blog.css?v=1">
+</head>
+<body class="page-blog" data-page="blog">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <nav class="site-nav" aria-label="Primary">
+        <a class="nav-link" href="index.html">About</a>
+        <a class="nav-link" href="research.html">Research</a>
+        <a class="nav-link" href="photography.html">Photography</a>
+        <a class="nav-link" href="blog.html" aria-current="page">Blog</a>
+      </nav>
+      <button type="button" class="theme-switch" data-theme-toggle aria-label="Toggle dark and light theme" title="Toggle theme (d)">
+        <span class="ts-dark">Dark</span>
+        <span class="ts-slash" aria-hidden="true">/</span>
+        <span class="ts-light">Light</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="container page-hero" aria-labelledby="blog-title">
+      <h1 id="blog-title">Blog</h1>
+      <p>Notes on research, photography, and travel.</p>
+    </section>
+    <section class="container blog-entries" aria-label="Posts">
+      <article class="blog-row is-lead has-photo">
+        <a href="posts/two-red-cars.html">
+          <div class="story-art"><img src="/assets/photos/new-16-960.webp" alt="Dolomites, Italy · 24 July 2026" fetchpriority="high"></div>
+          <div class="story-info">
+            <div class="post-meta"><span class="venue-pill is-top">Demo</span><span>Photography</span><time datetime="2026-12-13">13 Dec 2026</time><span>1 min read</span></div>
+            <h2 lang="en">Two red cars in the Dolomites</h2>
+            <p lang="en">Try covering the bottom of the picture with your hand. The mountains stay exactly where they are, but the distance changes.</p>
+            <span class="read-post">Read post <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>© 2026 Yixuan Yang · <span id="footer-clock"></span></span>
+      <div class="footer-links">
+        <a href="index.html">About</a>
+        <a href="photography.html">Photography</a>
+        <a href="research.html">Research</a>
+        <a href="mailto:arnoldyang97@gmail.com">Email</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
